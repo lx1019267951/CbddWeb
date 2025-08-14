@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>玩朵の王</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f0ff;
+            color: #333;
+        }
+        header {
+            background-color: #e0b0ff;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+        }
+        h1 {
+            margin: 0;
+        }
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            max-width: 1000px;
+        }
+        .section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #9c27b0;
+            border-bottom: 2px solid #e1bee7;
+            padding-bottom: 10px;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #e0b0ff;
+            color: white;
+        }
+        #login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 60vh;
+        }
+        #login-form {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 300px;
+        }
+        #login-form input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        #login-form button {
+            background-color: #9c27b0;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        #login-form button:hover {
+            background-color: #7b1fa2;
+        }
+        #content {
+            display: none;
+        }
+        .error {
+            color: red;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 登录页面 -->
+    <div id="login-container">
+        <div id="login-form">
+            <h2>欢迎访问玩朵の王</h2>
+            <p>请输入密码查看玩朵技巧</p >
+            <input type="password" id="password" placeholder="请输入密码">
+            <button onclick="checkPassword()">进入</button>
+            <p id="error-message" class="error"></p >
+        </div>
+    </div>
+
+    <!-- 内容页面，默认隐藏 -->
+    <div id="content">
+        <header>
+            <h1>欢迎来到玩朵の王</h1>
+        </header>
+        
+        <div class="container">
+            <section class="section" id="intro">
+                <h2>朵朵的介绍</h2>
+                <!-- 在这里替换为你自己写的内容 -->
+                <p>朵朵是一只maogo，十分危险。</p >
+                <p>朵朵非战斗时性格温顺，。</p >
+            < img src="https://placekitten.com/400/300" alt="朵朵的照片" style="max-width:100%; border-radius:5px; margin-top:15px;">
+            </section>
+            
+            <section class="section" id="play">
+                <h2>朵朵的玩法</h2>
+                <!-- 在这里替换为你自己写的内容 -->
+                <h3>cbdd</h3>
+                <ul>
+                    <li>追逐</li>
+                    <li>殴打</li>
+                    <li>审判</li>
+                </ul>
+                
+                <h3>和朵朵互动的技巧</h3>
+                <p>朵朵喜欢在下午3-4点最活跃，这是和她玩耍的最佳时间。轻轻拍屁股会让它特别（开心）。</p >
+                
+                <h3>注意事项</h3>
+                <p>不要突然从背后接近朵朵，这会死得很惨。</p >
+            </section>
+        </div>
+        
+        <footer>
+            <p>© 2023 玩朵の王 - 所有权利保留</p >
+        </footer>
+    </div>
+
+    <script>
+        // 设置密码 - 请将"yourpassword"改为你想要的密码
+        const correctPassword = "cbdd1234";
+        
+        function checkPassword() {
+            const enteredPassword = document.getElementById("password").value;
+            const errorElement = document.getElementById("error-message");
+            
+            if (enteredPassword === correctPassword) {
+                document.getElementById("login-container").style.display = "none";
+                document.getElementById("content").style.display = "block";
+            } else {
+                errorElement.textContent = "密码不正确，请重试";
+            }
+        }
+        
+        // 按回车键也可以提交密码
+        document.getElementById("password").addEventListener("keyup", function(event) {
+            if (event.key === "Enter") {
+                checkPassword();
+            }
+        });
+    </script>
+</body>
+</html>
